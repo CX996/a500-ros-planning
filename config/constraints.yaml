@@ -1,0 +1,28 @@
+# 位置约束配置
+position_constraints:
+  - name: "min_height_constraint"
+    link_name: "link6"  # 修改为您的末端执行器名称
+    target_offset: [0.0, 0.0, 0.0]
+    constraint_region:
+      primitives:
+        - type: 1  # BOX = 1
+          dimensions: [2.0, 2.0, 0.8]  # X, Y, Z 尺寸
+      primitive_poses:
+        - position: 
+            x: 0.0
+            y: 0.0
+            z: 0.4  # 盒子中心Z=0.4，所以有效Z范围是0.0-0.8
+          orientation: 
+            x: 0.0
+            y: 0.0
+            z: 0.0
+            w: 1.0
+    weight: 1.0
+
+# 或者使用平面约束
+plane_constraints:
+  - name: "ground_plane_constraint"
+    link_name: "link6"
+    normal: [0.0, 0.0, 1.0]  # Z轴向上
+    offset: 0.1  # 距离地面的最小距离
+    weight: 1.0
